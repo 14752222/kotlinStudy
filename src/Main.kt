@@ -216,7 +216,6 @@ fun handleNullValues() {
 
     val userDesc = user.run {
         var desc = "用户名：$name 年龄：$age"
-//        字符串拼接
         if (city != null) {
             desc += " 城市：$city"
         }
@@ -224,8 +223,7 @@ fun handleNullValues() {
             desc += " 邮箱：$email"
         }
         desc += " 国家：$country"
+        desc
     }
     println("用户描述：$userDesc")
-
-
 }
