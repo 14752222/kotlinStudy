@@ -1,5 +1,5 @@
-import java.util.Locale
 import java.util.Locale.getDefault
+import kotlin.random.Random
 
 //TIP 要<b>运行</b>代码，请按 <shortcut actionId="Run"/> 或
 // 点击装订区域中的 <icon src="AllIcons.Actions.Execute"/> 图标。
@@ -17,18 +17,81 @@ fun main() {
 
 //    letOrRunOrApply()
 //    eg1()
-    handleNullValues()
+//    handleNullValues()
+    useClass()
+
+    val employeeGen = EmployeeGen(5000, 10000)
+    val employee = employeeGen.generateEmployee()
+    println("员工信息：$employee")
+    employeeGen.minSalary = 10000
+    employeeGen.maxSalary = 55000
+    val employee2 = employeeGen.generateEmployee()
+    println("员工信息：$employee2")
 }
 
+data class UserInfo(
+    val name: String,
+    val age: Int,
+    val city: String?,
+)
+
+data class LoginInfo(
+    val username: String,
+    val password: String,
+)
+
+data class Orders(val id: String?, val items: MutableList<String>?)
+
+data class EmpUser(
+    val userInfo: UserInfo,
+    val loginInfo: LoginInfo,
+    val orders: Orders,
+    var salary: Int?
+)
+
+class EmployeeGen(var minSalary: Int,var maxSalary: Int,) {
+    fun generate(): Int {
+        return Random.nextInt(minSalary, maxSalary)
+    }
+
+//  生成员工
+    fun generateEmployee(): EmpUser {
+        val salary = generate()
+        return EmpUser(
+            UserInfo("张三", 18, null),
+            LoginInfo("张三", "123456"),
+            Orders("A123", mutableListOf("Apple")),
+            salary = salary
+        )
+    }
+}
+
+fun useClass() {
+    val empUser = EmpUser(
+        UserInfo("张三", 18, null),
+        LoginInfo("张三", "123456"),
+        Orders("A123", mutableListOf("Apple")),
+        salary = null
+    )
+
+    println("empUser.userInfo.name = $empUser")
+}
+
+
+class Employee(val name: String, var salary: Int) {
+
+}
+
+
 //var 和 val 的区别
-fun varAndVal () {
+fun varAndVal() {
     var a = 1
     val b = 2
     a += 1
 //    b += 1  // val 不能改变
 }
 
-fun stringStudy () {
+fun stringStudy() {
     val a = "hello"
     val b = "world"
     val c = a + b
@@ -46,10 +109,10 @@ fun stringStudy () {
     println("d = $d")
     println("e = $e")
 
-    val f ='a' //字符 不能用 ""
+    val f = 'a' //字符 不能用 ""
     val g = 'b'
     val h =
-    println("f + g = $f$g")
+        println("f + g = $f$g")
 
 
     println("a + b = $c")
@@ -58,7 +121,7 @@ fun stringStudy () {
 
 //kotlin int类型 Short Int Long Byte Float Double
 //    Short 不能赋值Int,小类型不能赋给大类型
-fun intStudy (): Int {
+fun intStudy(): Int {
     val a = 1
     val b = 2
     val c = a + b
@@ -76,7 +139,7 @@ fun intStudy (): Int {
 }
 
 //空类型安全
-fun nullStudy () {
+fun nullStudy() {
     var a: String? = "hello"
     a = null
     a = "world"
@@ -93,9 +156,9 @@ fun getInput(): String? {
     return input
 }
 
-fun valSafe () {
-    var  c: Int? = null
-    var b = c?.plus(1) ?:0
+fun valSafe() {
+    var c: Int? = null
+    var b = c?.plus(1) ?: 0
     println("b = $b")
 }
 
@@ -105,13 +168,13 @@ data class Person(
     val height: Int?
 )
 
-class Person2{
+class Person2 {
     var name: String = ""
     var age: Int = 0
     fun log() = println("name = $name, age = $age")
 }
 
-fun letOrRunOrApply () {
+fun letOrRunOrApply() {
     val a: String? = "hello"
     val b = a?.let {
         println("it = $it")
@@ -127,27 +190,27 @@ fun letOrRunOrApply () {
 
     val d = a?.apply {
         println("this = $this")
-    }?: "a is null"
+    } ?: "a is null"
     println("d = $d")
 
-    val my:Person? = Person("张三", 18, 1)
+    val my: Person? = Person("张三", 18, 1)
     val desc = my?.run {
         if (height != null) {
             "我的名字是$name,我的年龄是$age,我的身高是$height"
         } else {
             "我的名字是$name,我的年龄是$age"
         }
-    }?:"暂时没有数据"
+    } ?: "暂时没有数据"
     println("desc = $desc")
 
-    val my2:Person2 = Person2()
+    val my2: Person2 = Person2()
     my2.apply {
         name = "张三"
         age = 181
         log()
     }.log()
 
-    val my3:Person2? = Person2()
+    val my3: Person2? = Person2()
     my3.apply {
         this?.name = "张三2"
         this?.age = 160
@@ -160,7 +223,7 @@ data class Order(val id: String?, val items: MutableList<String>?)
 
 var currentOrder: Order? = Order("A123", mutableListOf("Apple"))
 
-fun eg1 () {
+fun eg1() {
 
     currentOrder?.id?.let {
         println("当前订单的ID是：$it")
@@ -179,7 +242,7 @@ fun eg1 () {
     val newItems = currentOrder?.apply {
         items?.add("Orange")
     }?.run {
-         items?.size?:0
+        items?.size ?: 0
     }
     val newItems2 = currentOrder?.apply {
         items?.add("Orange")
@@ -207,10 +270,10 @@ fun handleNullValues() {
     println("年龄：${user.age}")
     user.city?.let {
         println("城市：$it")
-    }?: println("没有城市")
+    } ?: println("没有城市")
     user.email?.let {
         println("邮箱：$it")
-    }?: println("没有邮箱")
+    } ?: println("没有邮箱")
     println("国家：${user.country}")
     println("邮箱：${user.email ?: "没有邮箱"}")
 
